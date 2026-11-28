@@ -8,9 +8,14 @@
 
 Two independent agent skills that turn product specifications into well-reasoned user interfaces by forcing the hard questions *before* pixels get pushed.
 
+[![npm](https://img.shields.io/npm/v/domain-to-ui?style=flat-square&color=cb3837)](https://www.npmjs.com/package/domain-to-ui)
 [![Skills](https://img.shields.io/badge/skills-2-blue?style=flat-square)](#-the-skills)
 [![Framework](https://img.shields.io/badge/framework-agnostic-green?style=flat-square)](#-notes)
 [![Output](https://img.shields.io/badge/output-Markdown%20%2B%20Mermaid-purple?style=flat-square)](#-notes)
+
+```bash
+npx domain-to-ui install
+```
 
 </div>
 
