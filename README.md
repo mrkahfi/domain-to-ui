@@ -48,25 +48,47 @@ flowchart LR
     style E fill:#1a1a2e,stroke:#16213e,color:#eee
 ```
 
-## 🚀 Quickstart
+## 🚀 Install
 
-### Global install (all projects)
+### Via `npx` — works with any agent
 
 ```bash
-mkdir -p ~/.agents/skills
-cp -R skills/domain-modelling skills/information-architecture ~/.agents/skills/
+# Install to ~/.agents/skills (Claude Code, Codex, Cursor, any agent that scans this path)
+npx domain-to-ui install
+
+# Install to ~/.gemini/config/skills (Antigravity / AGY)
+npx domain-to-ui install --agy
+
+# Install into the current project only
+npx domain-to-ui install --project
+
+# See all targets and whether skills are already installed
+npx domain-to-ui list
 ```
 
-### Project-scoped install (shared with teammates)
+### Via Antigravity plugin
+
+Copy the `plugin/` directory into your AGY config:
 
 ```bash
+cp -R plugin ~/.gemini/config/plugins/domain-to-ui
+```
+
+Then find it in **Customizations** and enable it. Both skills are immediately active.
+
+### Manual copy
+
+```bash
+# Global (~/.agents/skills — most agents scan this)
+cp -R skills/domain-modelling skills/information-architecture ~/.agents/skills/
+
+# Project-scoped (shared with teammates via .agents/skills/)
 mkdir -p .agents/skills
-cp -R /path/to/domain-to-ui/skills/domain-modelling .agents/skills/
-cp -R /path/to/domain-to-ui/skills/information-architecture .agents/skills/
+cp -R skills/domain-modelling skills/information-architecture .agents/skills/
 ```
 
 > [!TIP]
-> Project scope is better when you want the whole team on the same workflow. Global scope is convenient for your personal cross-project toolkit.
+> `npx install --agy` and the plugin copy both write to Antigravity's config. Use whichever fits your workflow; don't do both.
 
 ## 🔄 Recommended Workflow
 
@@ -100,11 +122,19 @@ to build the prototype and the available UI audit skills to inspect the rendered
 
 ```
 domain-to-ui/
+├── bin/
+│   └── cli.js                    ← npx installer
+├── plugin/
+│   ├── plugin.json               ← Antigravity plugin manifest
+│   └── skills/
+│       ├── domain-modelling/SKILL.md
+│       └── information-architecture/SKILL.md
 ├── skills/
 │   ├── domain-modelling/
-│   │   └── SKILL.md        ← Business concepts, entities, rules
+│   │   └── SKILL.md              ← Business concepts, entities, rules
 │   └── information-architecture/
-│       └── SKILL.md        ← User tasks, navigation, screen structure
+│       └── SKILL.md              ← User tasks, navigation, screen structure
+├── package.json
 └── README.md
 ```
 

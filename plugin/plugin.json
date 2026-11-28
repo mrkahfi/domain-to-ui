@@ -1,0 +1,20 @@
+{
+  "name": "domain-to-ui",
+  "displayName": "Domain to UI",
+  "version": "1.0.0",
+  "description": "Two agent skills that turn product specifications into well-reasoned UIs: domain-modeling establishes business concepts and rules; information-architecture maps them to user tasks, navigation, and screens.",
+  "author": {
+    "name": "Muhammad Rijalul Kahfi",
+    "url": "https://github.com/mrkahfi"
+  },
+  "homepage": "https://github.com/mrkahfi/domain-to-ui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrkahfi/domain-to-ui.git"
+  },
+  "suggestedPrompts": [
+    "Given this product spec, run domain-modeling then information-architecture before building any screens",
+    "Build a domain model from this PRD and then derive the information architecture",
+    "Review this spec: identify domain concepts, then design task-oriented navigation and screens"
+  ]
+}

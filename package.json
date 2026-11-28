@@ -1,0 +1,27 @@
+{
+  "name": "domain-to-ui",
+  "version": "1.0.0",
+  "description": "Install domain-modeling and information-architecture agent skills into any AI coding agent",
+  "keywords": ["ai", "agent", "skills", "domain-modeling", "information-architecture", "ui", "antigravity", "claude", "codex"],
+  "homepage": "https://github.com/mrkahfi/domain-to-ui",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrkahfi/domain-to-ui.git"
+  },
+  "author": {
+    "name": "Muhammad Rijalul Kahfi",
+    "url": "https://github.com/mrkahfi"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "domain-to-ui": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
