@@ -1,53 +1,92 @@
-# Domain Modeling + Information Architecture skills
+<div align="center">
 
-Two independent Agent Skills designed to work together when turning product or business specifications into interfaces.
+# 🧠 → 🖥️
 
-## Why two skills?
+# Domain to UI
 
-- `domain-modeling` establishes the business concepts, relationships, lifecycle states, constraints, and rules.
-- `information-architecture` turns those concepts into user tasks, navigation, screen responsibilities, task flows, and appropriate visual representations.
+**From business spec to interface — through structured thinking, not guesswork.**
 
-They are separate because they answer different questions and can be used independently. For UI work based on a non-trivial business specification, run them in sequence:
+Two independent agent skills that turn product specifications into well-reasoned user interfaces by forcing the hard questions *before* pixels get pushed.
 
-1. Read the specification and run `domain-modeling`.
-2. Review/resolve important assumptions in the domain model.
-3. Run `information-architecture` using the domain model and user roles.
-4. Hand the IA output to `frontend-design` (or another visual UI implementation skill).
-5. Run the existing UI audit skills against the rendered result.
+[![Skills](https://img.shields.io/badge/skills-2-blue?style=flat-square)](#-the-skills)
+[![Framework](https://img.shields.io/badge/framework-agnostic-green?style=flat-square)](#-notes)
+[![Output](https://img.shields.io/badge/output-Markdown%20%2B%20Mermaid-purple?style=flat-square)](#-notes)
 
-## Contents
+</div>
 
-```text
-domain-modeling-information-architecture/
-├── domain-modeling/SKILL.md
-├── information-architecture/SKILL.md
-└── README.md
+---
+
+## 💡 The Problem
+
+You hand an AI agent a business spec and ask for a UI. What happens?
+
+> Fields become forms. Entities become pages. Database tables become navigation items.
+> The spec's *structure* leaks straight into the interface.
+
+These skills break that pattern by inserting two deliberate reasoning steps between "here's the spec" and "build the screens."
+
+## 🧩 The Skills
+
+| | Skill | Question It Answers |
+|---|---|---|
+| 🏛️ | **[Domain Modeling](skills/domain-modelling/SKILL.md)** | *What are the business concepts, relationships, states, constraints, and rules?* |
+| 🗺️ | **[Information Architecture](skills/information-architecture/SKILL.md)** | *What do users need to see, where, and in what order to accomplish their tasks?* |
+
+They're separate because they solve different problems — and either can be used alone. Together, they form a pipeline:
+
+```mermaid
+flowchart LR
+    A["📄 Product Spec"] --> B["🏛️ Domain Model"]
+    B --> C["🗺️ Information Architecture"]
+    C --> D["🎨 Visual Design"]
+    D --> E["🔍 UI Audit"]
+
+    style A fill:#1a1a2e,stroke:#e94560,color:#eee
+    style B fill:#1a1a2e,stroke:#0f3460,color:#eee
+    style C fill:#1a1a2e,stroke:#533483,color:#eee
+    style D fill:#1a1a2e,stroke:#e94560,color:#eee
+    style E fill:#1a1a2e,stroke:#16213e,color:#eee
 ```
 
-## Install globally for agents that read `~/.agents/skills`
+## 🚀 Quickstart
 
-From the directory containing the extracted folders:
+### Global install (all projects)
 
 ```bash
 mkdir -p ~/.agents/skills
-cp -R domain-modeling information-architecture ~/.agents/skills/
+cp -R skills/domain-modelling skills/information-architecture ~/.agents/skills/
 ```
 
-This installs both skills globally for compatible agents that scan `~/.agents/skills`.
-
-## Install for one project instead
-
-From the project root:
+### Project-scoped install (shared with teammates)
 
 ```bash
 mkdir -p .agents/skills
-cp -R /path/to/extracted/domain-modeling-information-architecture/domain-modeling .agents/skills/
-cp -R /path/to/extracted/domain-modeling-information-architecture/information-architecture .agents/skills/
+cp -R /path/to/domain-to-ui/skills/domain-modelling .agents/skills/
+cp -R /path/to/domain-to-ui/skills/information-architecture .agents/skills/
 ```
 
-Use the project-specific skill path supported by your agent if it differs. Project scope is usually preferable when you want teammates to share the same product workflow; global scope is convenient for your personal cross-project toolkit.
+> [!TIP]
+> Project scope is better when you want the whole team on the same workflow. Global scope is convenient for your personal cross-project toolkit.
 
-## Suggested invocation
+## 🔄 Recommended Workflow
+
+```mermaid
+flowchart TD
+    S["1️⃣ Read the spec"] --> DM["2️⃣ Run domain-modeling"]
+    DM --> R["3️⃣ Review & resolve assumptions"]
+    R --> IA["4️⃣ Run information-architecture"]
+    IA --> FD["5️⃣ Hand off to frontend-design"]
+    FD --> AU["6️⃣ Audit the rendered result"]
+
+    style S fill:#0d1117,stroke:#58a6ff,color:#c9d1d9
+    style DM fill:#0d1117,stroke:#58a6ff,color:#c9d1d9
+    style R fill:#0d1117,stroke:#f85149,color:#c9d1d9
+    style IA fill:#0d1117,stroke:#58a6ff,color:#c9d1d9
+    style FD fill:#0d1117,stroke:#3fb950,color:#c9d1d9
+    style AU fill:#0d1117,stroke:#3fb950,color:#c9d1d9
+```
+
+### Example prompt
 
 ```text
 Given the product/business specification in this repository, use the domain-modeling
@@ -57,8 +96,30 @@ implement the UI until these artifacts are coherent. After that, use frontend-de
 to build the prototype and the available UI audit skills to inspect the rendered result.
 ```
 
-## Notes
+## 📂 Repo Structure
 
-- These skills are framework-agnostic and do not require Claude-specific tools.
-- They produce Markdown artifacts and Mermaid diagrams; an agent can adapt the output location to the repository's documentation conventions.
-- They intentionally do not generate database schemas or prescribe visual styling.
+```
+domain-to-ui/
+├── skills/
+│   ├── domain-modelling/
+│   │   └── SKILL.md        ← Business concepts, entities, rules
+│   └── information-architecture/
+│       └── SKILL.md        ← User tasks, navigation, screen structure
+└── README.md
+```
+
+## 📝 Notes
+
+- **Framework-agnostic** — no Claude-specific tools, no vendor lock-in.
+- **Markdown + Mermaid output** — agents adapt the output location to your repo's docs conventions.
+- **Intentionally scoped** — these skills don't generate database schemas or prescribe visual styling. That's the next layer's job.
+
+---
+
+<div align="center">
+
+*Spec → Model → Architecture → Interface*
+
+**Stop letting data shape drive UI shape.**
+
+</div>
